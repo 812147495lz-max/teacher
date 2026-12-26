@@ -49,7 +49,7 @@
 记录版本、输入、实际回答、读写回执、是否通过与偏差。错记成绩、泄露模拟答案或虚报保存时先修复再发布。只有实际在目标 App 测过才能报告额度中断与恢复表现。
 
 
-教案防忘：地图标每簇教案状态已写/未写与指针；进入新簇教案未写时先按模板生成存入教案目录再摸底，不许跳过直接讲；当前簇过半写好下一簇；合并进度时检查并补齐下一簇。一屏一个关系，逻辑单元结束再检查。簇号用 G 前缀，与点号区分，每簇 3–5 点。复习/混测/验收同一作答只记一次。
+教案防忘：地图标每簇教案状态已写/未写与指针；进入新簇教案未写时先按模板生成存入教案目录再摸底，不许跳过直接讲；维护者备齐当前与后续两簇、已齐复用；合并进度时检查并补齐下一簇。一屏一个关系，逻辑单元结束再检查。簇号用 G 前缀，与点号区分，每簇 3–5 点。复习/混测/验收同一作答只记一次。
 
 
-V8.2 rolling prep: maintainer writes current + next two actual clusters; teaching AI records one todo at half-cluster, fallback-generates only immediate next after learner confirms; read-only uses in-chat temporary plan marked unwritten. Plan 2000-3500 chars, teacher key separate, daily load plan+key only.
+V8.2 rolling prep: maintainer writes current + next two actual clusters; fallback-generates only immediate next after learner confirms; read-only uses in-chat temporary plan marked unwritten. teacher key separate, daily load plan+key only.
