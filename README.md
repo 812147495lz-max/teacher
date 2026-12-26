@@ -1,24 +1,19 @@
-# Exam Tutor Handover
+# Teacher · 手机 AI 私教与备考交接
 
-A skill for writing exam-preparation task books that another AI can execute, and for auditing or repairing the question-bank library behind them.
+用现有聊天 App 上课，按知识点先测后补。支持中途离开、换对话和换 AI。无需运行程序、购买 API 或部署服务。
 
-Core model, learned from a real certification preparation run:
+## 手机上课
 
-- Advance by **knowledge point, not by question**: a map split into core points first, candidate points after.
-- **Test-first by cluster**: 4-6 same-module points, each tested before any teaching (core 3 questions, candidate 2), then targeted reinforcement only for failed points.
-- Learner-controlled pacing at cluster boundaries, one new term at a time taught directly without analogy piles, cheap x/y/z confidence marks.
-- State outside the chat: module progress files plus a CSV index, append-only increment records for executors that can create but not edit shared files, breakpoint footers for fragmented sessions.
-- Mock papers drawn by question ID and rewritten, never copy-pasted; answers physically separated from questions.
-- Executor quota economy: slim daily core-rules file, small question chunks, fast model for routine work.
+1. 打开 [手机授课指令](references/mobile.md)，复制第一段到聊天 App，附上考试名、目标日期和已有资料。已有进度时附最新续接卡。
+2. 发「继续」。一次答一道，可只回字母，或用 Bx、ACy、Dz 表示稳、不确定、猜测。组末发「下一个」再推进。
+3. 换窗前发「交接」。有权限时保存到指定的私人目录。没有写入权限时把续接卡带到新对话。只能恢复已保存或随身带走的内容。
 
-`SKILL.md` is the method. `references/templates.md` holds the reusable templates (task book skeleton, increment record, knowledge point map, breakpoint footer).
+手机端不假定能读取 GitHub、切换模型或写入云盘。不要把个人进度、私有链接、答案键或真实试题提交到本仓库。
 
-## Install
+## 建课与维护
 
-This is a standard Agent Skill (`SKILL.md` with YAML frontmatter plus `references/`). Clone it into your agent's skills directory, for example:
+- [SKILL.md](SKILL.md) 用于规划、题库审计、修订与交接。支持 Agent Skills 的工具可将仓库放入其技能目录下的 teacher 文件夹。
+- [课程与记录模板](references/templates.md) 定义考试参数、进度事件和迁移方法。
+- [发布验收](references/acceptance.md) 提供匿名场景，适合在新对话手工验证。
 
-```bash
-git clone https://github.com/812147495lz-max/teacher ~/.claude/skills/teacher
-```
-
-Adjust the target path for your agent (Claude Code, Codex, Gemini CLI and other Agent Skills compatible tools). Or paste `SKILL.md` into any AI chat as instructions.
+从旧版升级时保留原始答题记录和已通过的知识点，先合并后续增量。旧题块页眉不再决定教学节奏。已有课程若规定每点当场三题，可在课程参数里保留；默认将第三次验证放到次日。
