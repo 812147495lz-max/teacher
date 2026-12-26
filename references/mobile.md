@@ -30,3 +30,5 @@
 
 
 V8.2 rolling prep: maintainer writes current + next two actual clusters; fallback-generates only immediate next after learner confirms; read-only uses in-chat temporary plan marked unwritten. teacher key separate, daily load plan+key only.
+
+学习者临时提问时先解答，再接回原断点；依赖未学概念只补当前必需部分；已能独立运用的前置知识直接略过，不因顺序变化重测整簇。
