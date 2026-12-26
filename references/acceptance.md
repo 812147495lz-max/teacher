@@ -50,3 +50,6 @@
 
 
 教案防忘：地图标每簇教案状态已写/未写与指针；进入新簇教案未写时先按模板生成存入教案目录再摸底，不许跳过直接讲；当前簇过半写好下一簇；合并进度时检查并补齐下一簇。一屏一个关系，逻辑单元结束再检查。簇号用 G 前缀，与点号区分，每簇 3–5 点。复习/混测/验收同一作答只记一次。
+
+
+V8.2 rolling prep: maintainer writes current + next two actual clusters; teaching AI records one todo at half-cluster, fallback-generates only immediate next after learner confirms; read-only uses in-chat temporary plan marked unwritten. Plan 2000-3500 chars, teacher key separate, daily load plan+key only.
