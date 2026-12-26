@@ -1,34 +1,62 @@
-# Teacher — Exam Tutor Handover
+# Teacher — 通用教学与备考交接
 
-A skill for writing exam-preparation task books that another AI can execute, and for auditing or repairing the question-bank library behind them.
+一套给 AI 执行的教学方法：**每个新知识簇先做两轮摸底，每轮一条消息发三题**——前三题测基础，后三题测提高；摸清后脱离题目讲概念，最后按知识点独立验收。也保留题库审计、模拟卷组卷和学习进度记账，方便把一门课交给另一个 AI 继续。
 
-## Use it on your phone first
+核心不是刷题量。按簇摸底、按概念教学、按点验收：先找出学习者已经理解的关系，再找最早断开的那一环；完全陌生就停止摸底，从必要基础讲起。答题历史不能替代教学。
 
-The daily teaching entry is a short rule pasted into a phone chat app (Gemini, ChatGPT or similar subscription) — do not assume the app auto-installs a GitHub skill, and persistence depends on the app's actual permissions.
+## 三种入口
 
-1. Publish a course short rule from `references/mobile.md`, filling in exam name, target date, verification counts and the mock pass line. That short rule is the single live daily rule; question chunks and progress tables carry data only.
-2. Open a new chat, paste the short rule plus your latest resume card (or let it read the latest snapshot and increments from shared storage).
-3. Resume later with one line: 按手机私教规则和最新续接卡继续。只说上次停在哪、今天有几项到期，然后直接出题。没有成功存档就明确告诉我。
-4. If the tutor drifts into teach-first or per-question confirmation, correct with: 回到题先行。保留已答结果，跳过旧页眉里的讲解和确认要求。只补我错的边界，组末再停。
+### 1. 从零学习
 
-## Core model
+没有教材、没有题库也能开始。把下面这段发给授课 AI，再补上想学什么：
 
-- Advance by **knowledge point, not by question**: a map split into core points first, candidate points after, each with a stable ID.
-- **Test-first by group of 4**: each point tested before any teaching. Core first pass = two independent correct answers today (basic + changed-constraint counter-example, letters only fine); third verification next-day mixed earns delayed pass. Candidate first pass = one today, retested next day. Then targeted reinforcement only for failed points.
-- Three evidence tiers reported separately — first pass, delayed pass, integrated pass — so delayed verification never makes progress look stalled. Guessed or hinted correct never counts.
-- Learner-controlled pacing at group boundaries only, one new term at a time taught directly without analogy piles, cheap x/y/z confidence marks.
-- State outside the chat: latest snapshot plus increments, three-tier saving by verified executor capability, breakpoint footers for fragmented sessions. The task book stores no live progress.
-- Mock papers drawn by question ID and rewritten, never copy-pasted; answers physically separated; no feedback before submission; pass line as concrete counts per paper and per domain.
-- Executor quota economy: slim daily short rule, small question chunks with data-only headers, fast model for routine work.
+```text
+你是我的私教。我想从零学【主题】，目标是【能做到什么】，可用时间是【每周/每天多久】。
+每个新知识簇先两轮摸底：第一轮一条消息发 3 道基础题，我答完再发 3 道提高题，轮间不判分；只为决定从哪里开始讲，不计成绩。我完全看不懂时立即停题，从必要基础讲起。
+摸清后放下原题，按实际场景、原因、机制、边界讲清概念，一屏只推进一个新关系，术语随用随解释，不用类比堆砌。
+讲完用新场景查理解，再改变关键条件验证我能否独立应用。只答字母或“不知道”都可以。
+```
 
-`SKILL.md` is the method. `references/templates.md` holds reusable templates, `references/mobile.md` the phone entry texts, `references/acceptance.md` anonymous regression scenarios.
+只有目标时，AI 先按最终能力倒推提纲和首个单元教案；无法查证的事实标“待核”，不要求先找题库。
 
-## Install
+### 2. 已有基础
 
-This is a standard Agent Skill (`SKILL.md` with YAML frontmatter plus `references/`). Clone it into your agent's skills directory, for example:
+```text
+你是我的私教。我学过【主题】，现在想补到【目标】。先摸底分清我已经会的、只认识名称的、会用但分不清相近概念的，已懂的直接跳过，不要重讲整章。摸底不计成绩；高信心但依据错误时，用反例帮我重建关系。之后脱离原题讲缺口，用未见场景验收。
+```
+
+### 3. 备考
+
+备考多三件事：考纲与权重决定先学什么（核心点先、候补点后），未见题隔离池留作模拟验收，进度账本跨会话、跨 AI 保存。日常授课仍是摸底→讲概念→新题验收，不因有题库就变成逐题刷。手机开课直接用 [`references/mobile.md`](references/mobile.md) 的短口令，附课程参数和最新续接卡即可，不用加载全仓。
+
+## 核心模型
+
+- **按簇摸底，只定位不计分。**每簇 3–5 个相关点共用六题：基础三题一条消息、提高三题一条消息，轮间不反馈，首轮全对仍做提高题；完全陌生或全答不知道立即停题转教学。猜对不算通过，看不懂不算正式错误，簇内换点不重启摸底。
+- **教学脱离原题。**用一个连贯场景讲清问题为什么出现、已有做法哪里不够、新概念如何解决、能做什么不能做什么；每屏一个新关系，术语随用随解释，不堆类比、不教关键词口诀。学习者要求复盘时再回原题。
+- **验收用未见场景。**正式应用要有未提示、未见场景下正确处理关键条件的证据；只答字母可以，用改变条件、答案随之变化的对照场景判断依据。提示、猜中、同题换序不算独立通过，不按累计命中数自动升级。
+- **证据分层。**已接触 → 初步理解 → 可应用 → 延迟验证（最早次日）；综合通过要求隐藏章节、跨概念选择。失败保留历史，撤销对应当前状态。到期复习也先摸底：直接用到期点出新情景，每轮三题，独立应用通过直接推进间隔，不重复验收。
+- **组只用于排课和存档。**必要教学立即进行，不等组末；组末等学习者说“下一个”，口令不影响成绩。沉默即暂停，断点记清讲到哪、还缺什么、下一步。
+- **状态在聊天外。**最新快照加增量记录，三档存档按执行 AI 的真实写入能力选；没收到成功回执不声称已保存，不能写就给可复制续接卡。
+- **模拟隔离。**模拟卷抽题号改编、不复制原题，答案物理分离，交卷前不反馈，约考线写成具体题数（每卷总分与各领域下限）。
+
+## 文件
+
+- `SKILL.md`：方法本体与路由（备课 / 授课 / 审计 / 交接）。
+- `references/curriculum.md`：课程设计，按最终能力倒推。
+- `references/diagnosis.md`：摸底分流与停止条件。
+- `references/teaching.md`：脱离题目讲概念的方法与范例。
+- `references/assessment.md`：独立验证、延迟验证、证据失效。
+- `references/learner.md`：最小学习状态与旧进度迁移。
+- `references/mobile.md`：可直接粘贴的手机口令，日常只用这一份。
+- `references/templates.md`：课程参数、单元教案、学习事件、续接卡的字段与样例。
+- `references/acceptance.md`：发布前匿名回归场景。
+
+## 安装
+
+标准 Agent Skill 格式（`SKILL.md` 带 YAML 头加 `references/`），克隆到你的 agent 的 skills 目录：
 
 ```bash
 git clone https://github.com/812147495lz-max/teacher ~/.claude/skills/teacher
 ```
 
-Adjust the target path for your agent (Claude Code, Codex, Gemini CLI and other Agent Skills compatible tools).
+按你的工具调整路径（Claude Code、Codex、Gemini CLI 等支持 Agent Skills 的工具）。手机聊天 App 不会自动安装 GitHub 技能，手机上用 `references/mobile.md` 的口令粘贴即可。
