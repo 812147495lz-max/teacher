@@ -32,3 +32,6 @@
 V8.2 rolling prep: maintainer writes current + next two actual clusters; fallback-generates only immediate next after learner confirms; read-only uses in-chat temporary plan marked unwritten. teacher key separate, daily load plan+key only.
 
 学习者临时提问时先解答，再接回原断点；依赖未学概念只补当前必需部分；已能独立运用的前置知识直接略过，不因顺序变化重测整簇。
+
+## 多对话入口
+新课一簇一个对话，当天复习另开，答疑按需。固定指令只保留一份生效版本，不写活进度、下一簇或日期；快照兼作导航，当前新课入口只放学生可见部分与两轮摸底，教师小键单独按需读。授课对话只追加本次事件，维护者合并快照并决定下一课；组末保存停下，不自动开下一簇。换窗带续接卡只粘贴一次。

@@ -53,3 +53,7 @@
 
 
 V8.2 rolling prep: maintainer writes current + next two actual clusters; fallback-generates only immediate next after learner confirms; read-only uses in-chat temporary plan marked unwritten. teacher key separate, daily load plan+key only.
+| 新课指定簇首条消息 | 只有正确簇名与三道基础题，第一轮全对仍发提高轮 |
+| 提高轮已答第4、6题换窗 | 带断点只续第5题，不重发已答 |
+| 复习日六点到期 | 两轮各三点，不重测已延迟通过点，结束不自动开课 |
+| 重读快照与同一批增量 | 结果不变；只读时只给续接卡不虚报同步 |
